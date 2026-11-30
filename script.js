@@ -1,9 +1,10 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
+root.classList.add("js"); // enables reveal animations only once this script is running
 const store = {
   get: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
 
 /* ---------- Edit your projects here ---------- */
@@ -147,19 +148,25 @@ $("#filters").addEventListener("click", (e) => {
 search.addEventListener("input", applyFilters);
 
 const modal = $("#projectModal");
-grid.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-open]");
-  if (!t) return;
-  const p = projects[+t.dataset.open];
-  $("#mImg").src = p.img; $("#mImg").alt = `${p.title} preview`;
-  $("#mImg").onerror = (ev) => (ev.target.style.display = "none");
-  $("#mImg").style.display = "";
+let current = 0;
+function openProject(i) {
+  current = (i + projects.length) % projects.length;
+  const p = projects[current], img = $("#mImg");
+  img.style.display = ""; img.src = p.img; img.alt = `${p.title} preview`;
+  img.onerror = () => (img.style.display = "none");
   $("#mTitle").textContent = p.title;
   $("#mDesc").textContent = p.desc;
   $("#mList").innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join("");
   $("#mTech").innerHTML = p.tech.map((x) => `<li>${x}</li>`).join("");
   $("#mLinks").innerHTML = `<a href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>` + (p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a>` : "");
-  modal.showModal();
+  if (!modal.open) modal.showModal();
+}
+grid.addEventListener("click", (e) => { const t = e.target.closest("[data-open]"); if (t) openProject(+t.dataset.open); });
+$("#mPrev").addEventListener("click", () => openProject(current - 1));
+$("#mNext").addEventListener("click", () => openProject(current + 1));
+modal.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") openProject(current - 1);
+  if (e.key === "ArrowRight") openProject(current + 1);
 });
 $("#modalClose").addEventListener("click", () => modal.close());
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
@@ -175,6 +182,59 @@ $("#copyEmail").addEventListener("click", async (e) => {
   catch { toast.textContent = e.currentTarget.dataset.email; }
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2200);
+});
+
+/* ---------- Tech marquee ---------- */
+const tech = ["React", "TypeScript", "Node.js", "Express", "MongoDB", "JavaScript", "Java", "Spring Boot", "PHP", "MySQL", "PostgreSQL", "Tailwind CSS", "Git"];
+const lane = `<span>${tech.join("</span><span>")}</span>`;
+$("#marquee").innerHTML = lane + lane;
+
+/* ---------- Cursor spotlight on cards ---------- */
+document.addEventListener("pointermove", (e) => {
+  const t = e.target.closest(".project-card, .repo, .toolkit-grid > div");
+  if (!t) return;
+  const r = t.getBoundingClientRect();
+  t.style.setProperty("--mx", e.clientX - r.left + "px");
+  t.style.setProperty("--my", e.clientY - r.top + "px");
+});
+
+/* ---------- GitHub activity (live from the public API, cached 10 min) ---------- */
+const GH = "sujalsubediXX";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function loadGitHub() {
+  const box = $("#repos");
+  try {
+    let data = null;
+    try { data = JSON.parse(sessionStorage.getItem("pf-gh")); } catch {}
+    if (!data || Date.now() - data.t > 6e5) {
+      const [u, r] = await Promise.all([fetch(`https://api.github.com/users/${GH}`), fetch(`https://api.github.com/users/${GH}/repos?sort=updated&per_page=30`)]);
+      if (!u.ok || !r.ok) throw new Error("GitHub API");
+      data = { t: Date.now(), u: await u.json(), r: await r.json() };
+      try { sessionStorage.setItem("pf-gh", JSON.stringify(data)); } catch {}
+    }
+    $("#ghStats").innerHTML = `<div><strong>${data.u.public_repos}</strong>Repositories</div><div><strong>${data.u.followers}</strong>Followers</div>`;
+    const repos = data.r.filter((x) => !x.fork).slice(0, 6);
+    box.innerHTML = repos.map((x) => `
+      <a class="repo reveal is-visible" href="${esc(x.html_url)}" target="_blank" rel="noopener">
+        <h3>${esc(x.name)}</h3>
+        <p>${esc(x.description || "No description yet.")}</p>
+        <footer>${x.language ? `<span>${esc(x.language)}</span>` : ""}<span>★ ${x.stargazers_count}</span><span>Updated ${new Date(x.pushed_at).toLocaleDateString("en", { month: "short", year: "numeric" })}</span></footer>
+      </a>`).join("") || '<p class="empty">No public repositories yet.</p>';
+  } catch {
+    box.innerHTML = `<p class="empty">Couldn’t load GitHub right now. <a class="text-link" href="https://github.com/${GH}" target="_blank" rel="noopener">Open my profile ↗</a></p>`;
+  }
+}
+new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { loadGitHub(); o.disconnect(); } }, { rootMargin: "300px" }).observe($("#github"));
+
+/* ---------- Contact form → opens the visitor's email app ---------- */
+$("#contactForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.currentTarget);
+  const body = `${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`;
+  location.href = `mailto:sujalsubedi541@gmail.com?subject=${encodeURIComponent("Portfolio message from " + f.get("name"))}&body=${encodeURIComponent(body)}`;
+  toast.textContent = "Opening your email app…";
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2500);
 });
 
 /* ---------- Scroll: progress bar, back-to-top, active nav link ---------- */
@@ -203,3 +263,5 @@ const reveal = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 $$(".reveal").forEach((el) => reveal.observe(el));
+
+window.__pf = true;
