@@ -3,7 +3,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const store = {
   get: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
 };
 
 /* ---------- Edit your projects here ---------- */
