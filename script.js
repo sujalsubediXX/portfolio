@@ -39,7 +39,7 @@ const projects = [
   },
 ];
 const filters = [["all", "All"], ["react", "React"], ["node", "Node.js"], ["javascript", "JavaScript"], ["php", "PHP"], ["mongodb", "MongoDB"]];
-const roles = ["Full-Stack Web Developer", "MERN Stack Builder", "React & TypeScript Developer", "Java & Spring Boot Developer"];
+const roles = ["Full-Stack Web Developer", "MERN Stack Builder", "React & TypeScript Developer"];
 
 /* ---------- Footer year ---------- */
 $("#datenow").textContent = new Date().getFullYear();
