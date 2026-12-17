@@ -58,8 +58,8 @@ $$("a", navLinks).forEach((a) => a.addEventListener("click", () => {
 const accents = { rose: 5, ocean: 235, forest: 155, amber: 70, violet: 295, teal: 195 };
 const mq = matchMedia("(prefers-color-scheme: light)");
 let mode = store.get("pf-mode", "system");
-let accent = store.get("pf-accent", "rose");
-if (!(accent in accents)) accent = "rose";
+let accent = store.get("pf-accent", "forest");
+if (!(accent in accents)) accent = "forest";
 
 function applyTheme() {
   root.dataset.mode = mode === "system" ? (mq.matches ? "light" : "dark") : mode;
@@ -224,7 +224,7 @@ async function loadGitHub() {
     box.innerHTML = `<p class="empty">Couldn’t load GitHub right now. <a class="text-link" href="https://github.com/${GH}" target="_blank" rel="noopener">Open my profile ↗</a></p>`;
   }
 }
-new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { loadGitHub(); o.disconnect(); } }, { rootMargin: "300px" }).observe($("#github"));
+if ($("#github")) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { loadGitHub(); o.disconnect(); } }, { rootMargin: "300px" }).observe($("#github"));
 
 /* ---------- Contact form → opens the visitor's email app ---------- */
 $("#contactForm").addEventListener("submit", (e) => {
