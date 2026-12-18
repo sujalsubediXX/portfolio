@@ -1198,3 +1198,7 @@ html {
     grid-template-columns: 1fr;
   }
 }
+.project-visual img[src*="job-tracker"] {
+  object-fit: contain;
+  background: #06130b; /* match your card background */
+}

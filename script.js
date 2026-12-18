@@ -4,7 +4,7 @@ const root = document.documentElement;
 root.classList.add("js"); // enables reveal animations only once this script is running
 const store = {
   get: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
 };
 
 /* ---------- Edit your projects here ---------- */
@@ -16,6 +16,32 @@ const projects = [
     tech: ["React", "TypeScript", "Node.js", "JWT Auth"], tags: "react node javascript",
     github: "https://github.com/sujalsubediXX/RentEase", live: "https://www.sujalsubedi100.com.np/",
   },
+
+  {
+  title: "Job Tracker", img: "./images/jobtracker.png",
+  desc: "A cross-platform mobile app for tracking job applications through every stage, with search, status filters and offline storage.",
+  highlights: [
+    "Track applications from Wishlist to Offer",
+    "Search, status filters and summary stats",
+    "Offline storage with safe recovery from bad data",
+    "Dark mode, validation and Jest unit tests",
+  ],
+  tech: ["React Native", "Expo", "JavaScript", "AsyncStorage"], tags: "reactnative javascript",
+  github: "https://github.com/sujalsubediXX/jobtracker",
+},
+{
+  title: "Kapada- Online Clothing Store", img: "./images/kapada.png",
+  desc: "A full-stack clothing store mobile app with a REST API, covering product discovery, cart and checkout, and order tracking, built for reliable stock and pricing.",
+  highlights: [
+    "Product search with filters, sorting and pagination",
+    "Wishlist, cart, reviews and order tracking",
+    "JWT authentication and rate limiting",
+    "Admin API for products, orders and coupons",
+    "Server-side price calculation and atomic stock reservation to prevent overselling",
+  ],
+  tech: ["React Native", "TypeScript", "Node.js", "Express", "MongoDB"], tags: "reactnative react typescript node mongodb",
+  github: "https://github.com/sujalsubediXX/Kapada",
+},
   {
     title: "HAMS", img: "./images/hams.png",
     desc: "Healthcare Appointment Management System for booking visits, viewing medical history and matching patients with doctors.",
@@ -39,7 +65,7 @@ const projects = [
   },
 ];
 const filters = [["all", "All"], ["react", "React"], ["node", "Node.js"], ["javascript", "JavaScript"], ["php", "PHP"], ["mongodb", "MongoDB"]];
-const roles = ["Full-Stack Web Developer", "MERN Stack Builder", "React & TypeScript Developer"];
+const roles = ["Full-Stack Developer", "MERN Stack Builder", "React & React Native Developer"];
 
 /* ---------- Footer year ---------- */
 $("#datenow").textContent = new Date().getFullYear();
@@ -185,7 +211,7 @@ $("#copyEmail").addEventListener("click", async (e) => {
 });
 
 /* ---------- Tech marquee ---------- */
-const tech = ["React", "TypeScript", "Node.js", "Express", "MongoDB", "JavaScript", "Java", "Spring Boot", "PHP", "MySQL", "PostgreSQL", "Tailwind CSS", "Git"];
+const tech = ["React","React Native", "TypeScript", "Node.js", "Express", "MongoDB", "JavaScript", "Java", "PHP", "MySQL", "PostgreSQL", "Tailwind CSS", "Git"];
 const lane = `<span>${tech.join("</span><span>")}</span>`;
 $("#marquee").innerHTML = lane + lane;
 
@@ -205,12 +231,12 @@ async function loadGitHub() {
   const box = $("#repos");
   try {
     let data = null;
-    try { data = JSON.parse(sessionStorage.getItem("pf-gh")); } catch {}
+    try { data = JSON.parse(sessionStorage.getItem("pf-gh")); } catch { }
     if (!data || Date.now() - data.t > 6e5) {
       const [u, r] = await Promise.all([fetch(`https://api.github.com/users/${GH}`), fetch(`https://api.github.com/users/${GH}/repos?sort=updated&per_page=30`)]);
       if (!u.ok || !r.ok) throw new Error("GitHub API");
       data = { t: Date.now(), u: await u.json(), r: await r.json() };
-      try { sessionStorage.setItem("pf-gh", JSON.stringify(data)); } catch {}
+      try { sessionStorage.setItem("pf-gh", JSON.stringify(data)); } catch { }
     }
     $("#ghStats").innerHTML = `<div><strong>${data.u.public_repos}</strong>Repositories</div><div><strong>${data.u.followers}</strong>Followers</div>`;
     const repos = data.r.filter((x) => !x.fork).slice(0, 6);
