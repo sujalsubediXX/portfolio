@@ -16,7 +16,13 @@ const projects = [
     tech: ["React", "TypeScript", "Node.js", "JWT Auth"], tags: "react node javascript",
     github: "https://github.com/sujalsubediXX/RentEase", live: "https://www.sujalsubedi100.com.np/",
   },
-
+  {
+    title: "HAMS", img: "./images/hams.png",
+    desc: "Healthcare Appointment Management System for booking visits, viewing medical history and matching patients with doctors.",
+    highlights: ["Book appointments online", "View medical history", "Match patients with doctors"],
+    tech: ["React", "Node.js", "MongoDB", "Express"], tags: "react node javascript mongodb",
+    github: "https://github.com/sujalsubediXX/HAMS",
+  },
   {
   title: "Job Tracker", img: "./images/jobtracker.png",
   desc: "A cross-platform mobile app for tracking job applications through every stage, with search, status filters and offline storage.",
@@ -42,13 +48,7 @@ const projects = [
   tech: ["React Native", "TypeScript", "Node.js", "Express", "MongoDB"], tags: "reactnative react typescript node mongodb",
   github: "https://github.com/sujalsubediXX/Kapda-Online-Clothing-Shop",
 },
-  {
-    title: "HAMS", img: "./images/hams.png",
-    desc: "Healthcare Appointment Management System for booking visits, viewing medical history and matching patients with doctors.",
-    highlights: ["Book appointments online", "View medical history", "Match patients with doctors"],
-    tech: ["React", "Node.js", "MongoDB", "Express"], tags: "react node javascript mongodb",
-    github: "https://github.com/sujalsubediXX/HAMS",
-  },
+
   {
     title: "BookHub", img: "./images/bookhub.png",
     desc: "A book borrowing platform that helps users browse, borrow and manage books through a responsive interface and admin dashboard.",
@@ -128,7 +128,7 @@ const grid = $("#projectsGrid"), search = $("#projectSearch"), empty = $("#empty
 let activeFilter = "all";
 
 grid.innerHTML = projects.map((p, i) => `
-  <article class="project-card${p.featured ? " project-card-featured" : ""} reveal" data-i="${i}">
+  <article class="project-card reveal" data-i="${i}">
     <button class="project-visual" data-open="${i}" aria-label="View details for ${p.title}">
       <img src="${p.img}" alt="${p.title} preview" loading="lazy" onerror="this.remove()" />
       ${p.featured ? '<span class="project-badge">Featured</span>' : ""}
