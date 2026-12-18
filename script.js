@@ -27,7 +27,7 @@ const projects = [
     "Dark mode, validation and Jest unit tests",
   ],
   tech: ["React Native", "Expo", "JavaScript", "AsyncStorage"], tags: "reactnative javascript",
-  github: "https://github.com/sujalsubediXX/jobtracker",
+  github: "https://github.com/sujalsubediXX/Job-Tracker",
 },
 {
   title: "Kapada- Online Clothing Store", img: "./images/kapada.png",
@@ -40,7 +40,7 @@ const projects = [
     "Server-side price calculation and atomic stock reservation to prevent overselling",
   ],
   tech: ["React Native", "TypeScript", "Node.js", "Express", "MongoDB"], tags: "reactnative react typescript node mongodb",
-  github: "https://github.com/sujalsubediXX/Kapada",
+  github: "https://github.com/sujalsubediXX/Kapda-Online-Clothing-Shop",
 },
   {
     title: "HAMS", img: "./images/hams.png",
