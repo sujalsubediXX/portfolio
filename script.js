@@ -291,3 +291,87 @@ const reveal = new IntersectionObserver((entries) => {
 $$(".reveal").forEach((el) => reveal.observe(el));
 
 window.__pf = true;
+
+
+/* ---------- Motion ---------- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Name rises in letter by letter
+const h1 = $(".hero h1");
+if (!calm) {
+  h1.setAttribute("aria-label", "Sujal Subedi");
+  let n = 0;
+  const split = (word) => `<span aria-hidden="true">${[...word].map((ch) => `<b style="--n:${n++}">${ch}</b>`).join("")}</span>`;
+  h1.innerHTML = `${split("Sujal")}<br><em>${split("Subedi")}</em>`;
+}
+
+// Stagger order and scroll-in groups
+$$(".toolkit-grid > div").forEach((el) => el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 4));
+const grow = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); grow.unobserve(e.target); }
+}), { threshold: 0.2 });
+$$(".toolkit-grid").forEach((el) => grow.observe(el));
+
+// Timeline line follows the scroll
+const line = $(".timeline");
+const drawLine = () => {
+  const r = line.getBoundingClientRect();
+  line.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / r.height)));
+};
+addEventListener("scroll", drawLine, { passive: true });
+drawLine();
+
+// Close the mobile menu with Escape or an outside tap
+const closeMenu = () => { navLinks.classList.remove("active"); hamburger.setAttribute("aria-expanded", "false"); };
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
+document.addEventListener("click", (e) => { if (!e.target.closest(".nav-shell")) closeMenu(); });
+
+// Pull buttons toward the mouse
+if (!calm && matchMedia("(hover: hover)").matches) {
+  const follow = (el, fn) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      fn((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+    });
+    el.addEventListener("pointerleave", () => fn(0, 0));
+  };
+  $$(".button").forEach((b) => follow(b, (x, y) => (b.style.translate = `${x * 12}px ${y * 10}px`)));
+}
+
+// Connected-dots network behind the hero, in the chosen accent colour
+if (!calm) {
+  const hero = $(".hero"), cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  cv.className = "net";
+  cv.setAttribute("aria-hidden", "true");
+  hero.prepend(cv);
+  let w, h, dots = [], frame = 0, mouse = { x: -999, y: -999 };
+  const size = () => {
+    const k = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = w * k; cv.height = h * k;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    dots = Array.from({ length: Math.min(70, Math.floor(w / 16)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: Math.random() * 0.4 - 0.2, vy: Math.random() * 0.4 - 0.2 }));
+  };
+  const link = (a, b, max) => {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d > max) return;
+    ctx.globalAlpha = (1 - d / max) * 0.4;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = ctx.strokeStyle = getComputedStyle(root).getPropertyValue("--accent");
+    dots.forEach((p, i) => {
+      p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
+      for (let j = i + 1; j < dots.length; j++) link(p, dots[j], 110);
+      link(p, mouse, 170);
+    });
+    frame = requestAnimationFrame(draw);
+  };
+  hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  hero.addEventListener("pointerleave", () => (mouse = { x: -999, y: -999 }));
+  new ResizeObserver(size).observe(hero);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) frame = requestAnimationFrame(draw); }).observe(hero);
+}

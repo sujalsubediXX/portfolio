@@ -925,7 +925,7 @@ footer {
     padding: 0.3rem 0.55rem;
     font-size: 0.68rem;
   }
- 
+
   .heading-note {
     text-align: left;
   }
@@ -1180,4 +1180,189 @@ html {
 .project-visual img[src*="job-tracker"] {
   object-fit: contain;
   background: #06130b; /* match your card background */
+}
+
+/* ---------- v4: motion and polish ---------- */
+.net {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: clamp(36px, 6vw, 90px);
+  min-height: min(760px, calc(100svh - 80px));
+}
+.hero::before {
+  opacity: 0.55;
+}
+.hero h1 {
+  font-size: clamp(3.4rem, 11vw, 8.6rem);
+}
+.hero h1 span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero h1 b {
+  display: inline-block;
+  font-weight: inherit;
+  animation: letter 0.8s calc(var(--n) * 0.05s) cubic-bezier(0.2, 0.9, 0.2, 1.2)
+    backwards;
+}
+@keyframes letter {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+    rotate: 8deg;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+.hero-copy > :not(h1) {
+  animation: rise 0.8s 0.35s backwards;
+}
+.hero-summary {
+  animation-delay: 0.5s !important;
+}
+.hero-actions {
+  animation-delay: 0.65s !important;
+}
+.hero-aside {
+  animation: rise 1s 0.3s backwards;
+}
+.portrait-frame {
+  /* border-radius: 24px; */
+  /* animation: float 6s ease-in-out infinite; */
+  box-shadow: 0 30px 70px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+.button {
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 65%
+  );
+  translate: -110% 0;
+  transition: translate 0.6s;
+}
+.button:hover::after {
+  translate: 110% 0;
+}
+.js .toolkit-grid > div {
+  opacity: 0;
+}
+.js .toolkit-grid.in > div {
+  opacity: 1;
+  animation: rise 0.7s calc(var(--d) * 0.12s) backwards;
+}
+.chips li {
+  transition:
+    translate 0.2s,
+    background 0.2s;
+}
+.chips li:hover {
+  translate: 0 -3px;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+}
+.timeline {
+  position: relative;
+}
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+.timeline li::before {
+  z-index: 1;
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+.progress {
+  box-shadow: 0 0 12px var(--accent);
+}
+dialog {
+  margin: auto;
+}
+
+@media (max-width: 1100px) {
+  .toolkit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+  .hero-aside {
+    max-width: 260px;
+  }
+  .nav-links {
+    max-height: calc(100svh - 70px);
+    overflow-y: auto;
+  }
+  .nav-links.active {
+    animation: rise 0.3s;
+  }
+  .menu-toggle {
+    padding: 12px 8px;
+  }
+  .menu-toggle span {
+    height: 2px;
+    transition: 0.3s;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+}
+@media (max-width: 600px) {
+  .toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    gap: 14px;
+  }
+  .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+  dialog img {
+    height: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .toolkit-grid > div {
+    opacity: 1;
+  }
 }
