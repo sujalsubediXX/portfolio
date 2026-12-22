@@ -17,14 +17,14 @@ const projects = [
     github: "https://github.com/sujalsubediXX/RentEase", live: "https://www.sujalsubedi100.com.np/",
   },
   {
-    title: "HAMS", img: "./images/hams.png",
+    title: "HAMS", featured: true, img: "./images/hams.png",
     desc: "Healthcare Appointment Management System for booking visits, viewing medical history and matching patients with doctors.",
     highlights: ["Book appointments online", "View medical history", "Match patients with doctors"],
     tech: ["React", "Node.js", "MongoDB", "Express"], tags: "react node javascript mongodb",
-    github: "https://github.com/sujalsubediXX/HAMS",
+    github: "https://github.com/sujalsubediXX/HAMS",live: "https://hams-mu.vercel.app/",
   },
   {
-  title: "Job Tracker", img: "./images/jobtracker.png",
+  title: "Job Tracker",  featured: true, img: "./images/jobtracker.png",
   desc: "A cross-platform mobile app for tracking job applications through every stage, with search, status filters and offline storage.",
   highlights: [
     "Track applications from Wishlist to Offer",
@@ -36,7 +36,7 @@ const projects = [
   github: "https://github.com/sujalsubediXX/Job-Tracker",
 },
 {
-  title: "Kapada- Online Clothing Store", img: "./images/kapada.png",
+  title: "Kapada- Online Clothing Store", featured: true, img: "./images/kapada.png",
   desc: "A full-stack clothing store mobile app with a REST API, covering product discovery, cart and checkout, and order tracking, built for reliable stock and pricing.",
   highlights: [
     "Product search with filters, sorting and pagination",
