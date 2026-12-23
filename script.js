@@ -83,9 +83,10 @@ $$("a", navLinks).forEach((a) => a.addEventListener("click", () => {
 /* ---------- Themes: mode (light/dark/system) + accent ---------- */
 const accents = { rose: 5, ocean: 235, forest: 155, amber: 70, violet: 295, teal: 195 };
 const mq = matchMedia("(prefers-color-scheme: light)");
-let mode = store.get("pf-mode", "system");
-let accent = store.get("pf-accent", "forest");
-if (!(accent in accents)) accent = "forest";
+// let mode = store.get("pf-mode", "system");
+let mode = store.get("pf-mode", "dark");
+let accent = store.get("pf-accent", "violet");
+if (!(accent in accents)) accent = "violet";
 
 function applyTheme() {
   root.dataset.mode = mode === "system" ? (mq.matches ? "light" : "dark") : mode;
