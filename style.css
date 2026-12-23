@@ -1367,3 +1367,158 @@ dialog {
     opacity: 1;
   }
 }
+
+/* ---------- Responsive: keep this block at the end of the file ---------- */
+
+/* Tablets and phones: centred, single-column hero */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 48px;
+    min-height: auto;
+    padding-top: 56px;
+    padding-bottom: 72px;
+    text-align: center;
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .hero .eyebrow,
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-summary {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .hero-aside {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* iPad portrait */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .section-shell {
+    padding-inline: 40px;
+  }
+  .hero h1 {
+    font-size: clamp(5.5rem, 15vw, 8.6rem);
+  }
+  .hero-role {
+    font-size: 1.7rem;
+  }
+  .hero-summary {
+    font-size: 1.15rem;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-body {
+    padding: 20px 18px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .hero {
+    gap: 40px;
+    padding-top: 40px;
+  }
+  .hero h1 {
+    font-size: clamp(3.6rem, 19vw, 6rem);
+  }
+  .hero-role {
+    font-size: clamp(1.05rem, 5.5vw, 1.4rem);
+  }
+  .hero-aside {
+    max-width: min(260px, 80%);
+  }
+  .project-tools,
+  #projectSearch {
+    width: 100%;
+  }
+  .filter-group {
+    justify-content: flex-start;
+    border-radius: 16px;
+  }
+}
+
+/* Compact project cards on tablets */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .project-body {
+    padding: 14px 14px 16px;
+  }
+  .project-body h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .project-body p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: 6px 0 12px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .project-body .tech-list {
+    gap: 5px;
+  }
+  .project-body .tech-list li {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+  }
+  .project-body .project-links {
+    padding-top: 14px;
+  }
+}
+
+/* Text size tuning: tablets (+2px on cards) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .project-body h3 {
+    font-size: 1.175rem;
+  }
+  .project-body p {
+    font-size: 0.925rem;
+  }
+  .project-body .tech-list li {
+    font-size: 0.745rem;
+  }
+  .project-body .project-links a,
+  .project-body .project-links button {
+    font-size: 0.875rem;
+  }
+}
+
+/* Text size tuning: phones (slightly smaller) */
+@media (max-width: 600px) {
+  .hero-summary,
+  .large-copy,
+  .contact-section > p:not(.section-kicker) {
+    font-size: 0.89rem;
+  }
+  h2 {
+    font-size: 2.15rem;
+  }
+  .contact-section h2 {
+    font-size: 2.25rem;
+  }
+  .project-body h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .project-body p,
+  .modal-list li,
+  .timeline p {
+    font-size: 0.84rem;
+  }
+  .timeline h3 {
+    font-size: 1.08rem;
+  }
+  .tech-list li,
+  .chips li {
+    font-size: 0.66rem;
+  }
+}
